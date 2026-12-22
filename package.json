@@ -1,0 +1,12 @@
+{
+  "name": "dragonlance-collection",
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix client ci && npm --prefix server ci",
+    "build": "npm --prefix client run build && npm --prefix server run build",
+    "build:php": "npm --prefix client run build && node package-php.mjs",
+    "start": "npm --prefix server start",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev"
+  }
+}

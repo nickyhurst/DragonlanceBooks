@@ -1,3 +1,4 @@
+import { OwnerBar, useOwner } from "./components/OwnerEditor";
 import { useRef } from "react";
 import { HelmetProvider } from "react-helmet-async";
 
@@ -19,7 +20,8 @@ export default function App() {
   const topRef = useRef(null);
 
   const isMobile = useIsMobile(768);
-  const { books, loading } = useBooks();
+  const { books, loading, setBooks } = useBooks();
+  const editor = useOwner(setBooks);
 
   const {
     category,
@@ -69,6 +71,7 @@ export default function App() {
         <div className="w-100 ps-2 pe-2 pb-4">
           <div className="m-0 p-0" ref={topRef} />
 
+          <OwnerBar editor={editor} />
           <FiltersBar
             isMobile={isMobile}
             category={category}
@@ -88,7 +91,7 @@ export default function App() {
             {isMobile ? (
               <div style={{ width: "100%", overflowX: "hidden" }}>
                 {mobileItems.map((b) => (
-                  <MobileCard key={b.Id} book={b} onOpenImg={openImageModal} />
+                  <MobileCard key={b.Id} book={b} editor={editor} onOpenImg={openImageModal} />
                 ))}
 
                 {!loading && searched.length === 0 ? (
@@ -109,7 +112,7 @@ export default function App() {
                 ) : null}
               </div>
             ) : (
-              <BookTable data={searched} loading={loading} onOpenImg={openImageModal} />
+              <BookTable data={searched} loading={loading} editor={editor} onOpenImg={openImageModal} />
             )}
           </div>
         </div>

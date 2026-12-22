@@ -1,6 +1,8 @@
 import { truthyNumber } from "../utils/bookUtils";
 
-export default function MobileCard({ book, onOpenImg }) {
+import { CollectionButton } from "./OwnerEditor";
+
+export default function MobileCard({ book, onOpenImg, editor }) {
   const collected = truthyNumber(book?.Collected);
   const hard = truthyNumber(book?.["Hard Cover"]);
   const isComic = String(book?.Series ?? "").toLowerCase().includes("dc comic");
@@ -47,6 +49,7 @@ export default function MobileCard({ book, onOpenImg }) {
             {book?.Author ?? ""}
           </div>
 
+          {editor.owner && <CollectionButton editor={editor} book={book} />}
           <div className="mt-2 d-flex gap-2 flex-wrap align-items-center">
             {isComic ? <span className="badge text-bg-info text-dark">Comic</span> : null}
             {collected ? <span className="badge text-bg-success">Collected</span> : null}

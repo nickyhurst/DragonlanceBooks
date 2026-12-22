@@ -1,6 +1,6 @@
 import "dotenv/config";
 import express from "express";
-import cors from "cors";
+const cors: () => express.RequestHandler = require("cors");
 import path from "path";
 import { pool } from "./db";
 
@@ -20,7 +20,7 @@ app.get("/api/health", (_req, res) => {
   res.json({ ok: true });
 });
 
-app.get("/api/books", async (_req, res) => {
+app.get(["/api/books", "/api/books.php"], async (_req, res) => {
   try {
     const [rows] = await pool.query("SELECT * FROM books");
     res.json(rows);

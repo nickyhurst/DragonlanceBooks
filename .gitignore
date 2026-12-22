@@ -33,3 +33,7 @@ Thumbs.db
 #IDE
 .vscode/
 .idea/
+
+/deploy/
+/dragonlance-private/
+*.code-workspace

@@ -3,7 +3,9 @@ import DataTable from "react-data-table-component";
 import { Badge } from "react-bootstrap";
 import { truthyNumber, isComic } from "../utils/bookUtils";
 
-export default function BookTable({ data, loading, onOpenImg }) {
+import { CollectionButton } from "./OwnerEditor";
+
+export default function BookTable({ data, loading, onOpenImg, editor }) {
   const columns = useMemo(
     () => [
       {
@@ -86,7 +88,7 @@ export default function BookTable({ data, loading, onOpenImg }) {
         selector: (row) => (truthyNumber(row?.Collected) ? 1 : 0),
         style: { justifyContent: "center" },
         cell: (row) =>
-          truthyNumber(row?.Collected) ? (
+          editor.owner ? <CollectionButton editor={editor} book={row} /> : truthyNumber(row?.Collected) ? (
             <i className="fa-solid fa-check text-success" />
           ) : (
             <i className="fa-solid fa-xmark text-danger" />
@@ -103,7 +105,7 @@ export default function BookTable({ data, loading, onOpenImg }) {
       { name: "Edition", sortable: true, selector: (row) => row?.Edition ?? "" },
       { name: "Version", sortable: true, selector: (row) => row?.Version ?? "" },
     ],
-    [onOpenImg]
+    [onOpenImg, editor]
   );
 
   const rowStyles = [
@@ -115,6 +117,7 @@ export default function BookTable({ data, loading, onOpenImg }) {
 
   return (
     <DataTable
+      keyField="Id"
       columns={columns}
       data={data}
       progressPending={loading}

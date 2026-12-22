@@ -10,7 +10,7 @@ export default function useBooks() {
     (async () => {
       try {
         setLoading(true);
-        const res = await fetch("/api/books.php");
+        const res = await fetch("/api/books.php", {cache:"no-store"});
         if (!res.ok) throw new Error(`API error ${res.status}`);
 
         const data = await res.json();
@@ -31,5 +31,5 @@ export default function useBooks() {
     };
   }, []);
 
-  return { books, loading };
+  return { books, loading, setBooks };
 }
